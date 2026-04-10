@@ -1,0 +1,139 @@
+{
+  "project": {
+    "id": "proj_demo_001",
+    "name": "Image Only Demo",
+    "version": 1
+  },
+  "characters": [
+    {
+      "id": "char_lin",
+      "name": "Lin",
+      "description": "Young investigator, short black hair, calm expression, light trench coat.",
+      "portraitAssetId": "asset_char_lin_default"
+    },
+    {
+      "id": "char_yan",
+      "name": "Yan",
+      "description": "Mysterious girl, silver hair, pale face, dark school uniform.",
+      "portraitAssetId": "asset_char_yan_default"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_library_night",
+      "name": "Old Library At Night",
+      "description": "Dim old library, cold moonlight, dust in the air.",
+      "backgroundAssetId": "asset_bg_library_night"
+    },
+    {
+      "id": "scene_hidden_room",
+      "name": "Hidden Room",
+      "description": "Narrow hidden room behind the bookshelf, weak yellow lamp.",
+      "backgroundAssetId": "asset_bg_hidden_room"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset_char_lin_default",
+      "type": "character_image",
+      "url": "/assets/lin-default.png.svg",
+      "prompt": "anime style full body portrait of a young investigator, short black hair, calm expression, light trench coat"
+    },
+    {
+      "id": "asset_char_yan_default",
+      "type": "character_image",
+      "url": "/assets/yan-default.png.svg",
+      "prompt": "anime style full body portrait of a mysterious girl, silver hair, pale face, dark school uniform"
+    },
+    {
+      "id": "asset_bg_library_night",
+      "type": "background_image",
+      "url": "/assets/library-night.png.svg",
+      "prompt": "anime background, old library at night, dim moonlight, dust in the air"
+    },
+    {
+      "id": "asset_bg_hidden_room",
+      "type": "background_image",
+      "url": "/assets/hidden-room.png.svg",
+      "prompt": "anime background, hidden room behind bookshelf, weak yellow lamp, suspense mood"
+    },
+    {
+      "id": "asset_ending_truth",
+      "type": "key_art",
+      "url": "/assets/ending-truth.png.svg",
+      "prompt": "anime illustration, truth revealed in hidden room, dramatic light, emotional ending"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_001",
+      "type": "dialogue",
+      "title": "Arrival",
+      "sceneId": "scene_library_night",
+      "speakerId": "char_lin",
+      "portraitAssetId": "asset_char_lin_default",
+      "text": "The library should have been closed two hours ago. Why is the light still on?",
+      "nextNodeId": "node_002"
+    },
+    {
+      "id": "node_002",
+      "type": "branch",
+      "title": "First Choice",
+      "sceneId": "scene_library_night",
+      "text": "What should Lin do first?",
+      "options": [
+        {
+          "id": "opt_001",
+          "text": "Check the reading hall",
+          "targetNodeId": "node_003"
+        },
+        {
+          "id": "opt_002",
+          "text": "Inspect the locked bookshelf",
+          "targetNodeId": "node_004"
+        }
+      ]
+    },
+    {
+      "id": "node_003",
+      "type": "qte",
+      "title": "Footsteps",
+      "sceneId": "scene_library_night",
+      "text": "A shadow flashes past. Tap quickly to hide.",
+      "qte": {
+        "mode": "tap",
+        "target": 8,
+        "durationMs": 4000,
+        "successNodeId": "node_004",
+        "failureNodeId": "node_005"
+      }
+    },
+    {
+      "id": "node_004",
+      "type": "dialogue",
+      "title": "The Hidden Door",
+      "sceneId": "scene_hidden_room",
+      "speakerId": "char_yan",
+      "portraitAssetId": "asset_char_yan_default",
+      "text": "You were not supposed to find this place.",
+      "nextNodeId": "node_006"
+    },
+    {
+      "id": "node_005",
+      "type": "ending",
+      "title": "Caught",
+      "sceneId": "scene_library_night",
+      "text": "Lin is discovered before uncovering the truth.",
+      "endingAssetId": "asset_bg_library_night"
+    },
+    {
+      "id": "node_006",
+      "type": "ending",
+      "title": "Truth",
+      "sceneId": "scene_hidden_room",
+      "text": "Lin learns why the library was sealed for years.",
+      "endingAssetId": "asset_ending_truth"
+    }
+  ],
+  "entryNodeId": "node_001"
+}

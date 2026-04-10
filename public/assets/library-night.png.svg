@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#08111F"/>
+  <rect y="620" width="1600" height="280" fill="#060C17"/>
+  <circle cx="1280" cy="158" r="72" fill="#DFF4FF" fill-opacity=".8"/>
+  <rect x="120" y="160" width="220" height="520" rx="12" fill="#10233D"/>
+  <rect x="380" y="120" width="240" height="560" rx="12" fill="#122946"/>
+  <rect x="670" y="142" width="220" height="538" rx="12" fill="#173150"/>
+  <rect x="930" y="100" width="240" height="580" rx="12" fill="#10233D"/>
+  <rect x="1220" y="132" width="220" height="548" rx="12" fill="#173150"/>
+  <text x="84" y="98" fill="#EDF3FF" font-size="38" font-family="Arial, sans-serif">Old Library At Night</text>
+  <text x="84" y="838" fill="#9EB0CF" font-size="30" font-family="Arial, sans-serif">background placeholder</text>
+</svg>

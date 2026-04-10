@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" fill="none">
+  <rect width="720" height="900" rx="36" fill="#1A1636"/>
+  <rect x="40" y="40" width="640" height="820" rx="28" fill="#2B2354"/>
+  <circle cx="360" cy="260" r="116" fill="#D7D8FF"/>
+  <path d="M228 590C228 496.112 304.112 420 398 420C491.888 420 568 496.112 568 590V750H228V590Z" fill="#F6F4FF"/>
+  <path d="M192 776C192 683.216 267.216 608 360 608C452.784 608 528 683.216 528 776V828H192V776Z" fill="#635E87"/>
+  <text x="68" y="92" fill="#EDF3FF" font-size="32" font-family="Arial, sans-serif">Character Portrait</text>
+  <text x="68" y="832" fill="#BAB8E6" font-size="28" font-family="Arial, sans-serif">YAN / mystery placeholder</text>
+</svg>

@@ -45,7 +45,7 @@ export default function ParsePage() {
           <p className="eyebrow">Parse</p>
           <h1>剧本解析页</h1>
           <p className="hero-text">
-            上传 txt / docx 剧本后，系统会调用 LongCat 自动解析角色、关系、场景和剧情节点，并把结果结构化展示出来。
+            上传 txt / docx 剧本后，系统会调用豆包自动解析角色、关系、场景和剧情节点，并把结果结构化展示出来。
           </p>
         </div>
         <div className="actions">
@@ -261,7 +261,7 @@ export default function ParsePage() {
             <div className="studio-panel-head">
               <div>
                 <p className="section-kicker">API Format</p>
-                <h2>LongCat 调用格式</h2>
+                <h2>豆包调用格式</h2>
               </div>
             </div>
 

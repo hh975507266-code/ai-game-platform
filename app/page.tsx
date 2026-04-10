@@ -5,7 +5,7 @@ import { useStudioWorkspace } from "@/components/studio-workspace-provider";
 
 const featureCards = [
   {
-    title: "LongCat 剧本解析",
+    title: "豆包剧本解析",
     detail: "自动抽取角色、性格、场景、剧情节点，并生成结构化可玩数据。"
   },
   {

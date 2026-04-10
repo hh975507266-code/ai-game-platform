@@ -8,12 +8,18 @@ import type {
 export const DEFAULT_UPLOADED_FILE_NAME = "未上传剧本";
 export const STUDIO_STORAGE_KEY = "ai-game-studio.workspace.v2";
 
-const DEFAULT_LONGCAT_API_KEY = process.env.NEXT_PUBLIC_LONGCAT_API_KEY ?? "";
-const DEFAULT_LONGCAT_MODEL =
-  process.env.NEXT_PUBLIC_LONGCAT_MODEL ?? "LongCat-Flash-Chat";
-const DEFAULT_LONGCAT_ENDPOINT =
+const DEFAULT_DOUBAO_API_KEY =
+  process.env.NEXT_PUBLIC_DOUBAO_API_KEY ??
+  process.env.NEXT_PUBLIC_LONGCAT_API_KEY ??
+  "";
+const DEFAULT_DOUBAO_MODEL =
+  process.env.NEXT_PUBLIC_DOUBAO_MODEL ??
+  process.env.NEXT_PUBLIC_LONGCAT_MODEL ??
+  "ep-20250730180927-n7rlf";
+const DEFAULT_DOUBAO_ENDPOINT =
+  process.env.NEXT_PUBLIC_DOUBAO_ENDPOINT ??
   process.env.NEXT_PUBLIC_LONGCAT_ENDPOINT ??
-  "https://api.longcat.chat/openai/v1/chat/completions";
+  "https://ark-cn-beijing.bytedance.net/api/v3/chat/completions";
 
 const DEFAULT_SEEDREAM_API_KEY = process.env.NEXT_PUBLIC_SEEDREAM_API_KEY ?? "";
 const DEFAULT_SEEDREAM_MODEL =
@@ -27,10 +33,10 @@ const DEFAULT_SEEDREAM_SCENE_SIZE =
   process.env.NEXT_PUBLIC_SEEDREAM_SCENE_SIZE ?? "1536x1024";
 
 export const DEFAULT_TEXT_SETTINGS: TextModelSettings = {
-  provider: "longcat",
-  apiKey: DEFAULT_LONGCAT_API_KEY,
-  model: DEFAULT_LONGCAT_MODEL,
-  endpoint: DEFAULT_LONGCAT_ENDPOINT,
+  provider: "doubao",
+  apiKey: DEFAULT_DOUBAO_API_KEY,
+  model: DEFAULT_DOUBAO_MODEL,
+  endpoint: DEFAULT_DOUBAO_ENDPOINT,
   temperature: 0.25,
   maxTokens: 8192
 };
@@ -98,14 +104,15 @@ export function derivePipelineFromProject(project: StudioProject): PipelineState
 export function mergeTextSettings(
   settings?: Partial<TextModelSettings> | null
 ): TextModelSettings {
-  const shouldMigrateLegacySeedConfig =
-    settings?.provider === "longcat" &&
-    (settings.endpoint?.includes("ark-cn-beijing.bytedance.net") ||
-      settings.model === "ep-20250730180927-n7rlf");
+  const shouldMigrateLegacyLongcatConfig =
+    settings?.provider === "longcat" ||
+    settings?.endpoint?.includes("api.longcat.chat") ||
+    settings?.model?.includes("LongCat");
 
-  const normalizedSettings = shouldMigrateLegacySeedConfig
+  const normalizedSettings = shouldMigrateLegacyLongcatConfig
     ? {
         ...settings,
+        provider: "doubao" as const,
         apiKey: DEFAULT_TEXT_SETTINGS.apiKey,
         model: DEFAULT_TEXT_SETTINGS.model,
         endpoint: DEFAULT_TEXT_SETTINGS.endpoint
@@ -114,7 +121,11 @@ export function mergeTextSettings(
 
   return {
     ...DEFAULT_TEXT_SETTINGS,
-    ...normalizedSettings
+    ...normalizedSettings,
+    provider:
+      normalizedSettings?.provider === "longcat"
+        ? "doubao"
+        : normalizedSettings?.provider ?? DEFAULT_TEXT_SETTINGS.provider
   };
 }
 

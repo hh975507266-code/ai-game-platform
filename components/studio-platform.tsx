@@ -61,10 +61,22 @@ const initialTextSettings: TextModelSettings = DEFAULT_TEXT_SETTINGS;
 const initialImageSettings: ImageModelSettings = DEFAULT_IMAGE_SETTINGS;
 const startupLog = [
   "工作台已就绪，当前使用内置示例剧本。",
-  "默认已启用 LongCat 与 Seedream，设置会自动保存在本机浏览器。"
+  "默认已启用豆包与 Seedream，设置会自动保存在本机浏览器。"
 ];
 
 type StepKey = keyof PipelineState;
+
+function getTextProviderLabel(provider: TextModelSettings["provider"]) {
+  if (provider === "doubao") {
+    return "豆包";
+  }
+
+  if (provider === "longcat") {
+    return "LongCat";
+  }
+
+  return "Mock";
+}
 
 const stepDefinitions: Array<{
   key: StepKey;
@@ -310,21 +322,22 @@ export function StudioPlatform() {
 
     try {
       let characters: CharacterProfile[];
-      let providerUsed = textSettings.provider === "longcat" ? "LongCat" : "Mock";
+      let providerUsed = getTextProviderLabel(textSettings.provider);
 
-      if (textSettings.provider === "longcat") {
+      if (textSettings.provider !== "mock") {
         try {
           characters = await parseCharactersWithLongcat(
             sourceProject.scriptText,
             textSettings
           );
         } catch (error) {
+          const providerLabel = getTextProviderLabel(textSettings.provider);
           const message = normalizeRuntimeError(
             error,
-            "LongCat",
-            "LongCat 角色解析失败。"
+            providerLabel,
+            `${providerLabel} 角色解析失败。`
           );
-          addLog(`LongCat 角色解析失败，已自动回退到 Mock：${message}`);
+          addLog(`${providerLabel} 角色解析失败，已自动回退到 Mock：${message}`);
           characters = await mockParseCharacters(sourceProject.scriptText);
           providerUsed = "Mock 回退";
         }
@@ -422,9 +435,9 @@ export function StudioPlatform() {
 
     try {
       let generatedProject: StudioProject;
-      let providerUsed = textSettings.provider === "longcat" ? "LongCat" : "Mock";
+      let providerUsed = getTextProviderLabel(textSettings.provider);
 
-      if (textSettings.provider === "longcat") {
+      if (textSettings.provider !== "mock") {
         try {
           generatedProject = await buildStoryTreeWithLongcat(
             nextProject.scriptText,
@@ -433,12 +446,13 @@ export function StudioPlatform() {
             nextProject.title
           );
         } catch (error) {
+          const providerLabel = getTextProviderLabel(textSettings.provider);
           const message = normalizeRuntimeError(
             error,
-            "LongCat",
-            "LongCat 剧情树生成失败。"
+            providerLabel,
+            `${providerLabel} 剧情树生成失败。`
           );
-          addLog(`LongCat 剧情树生成失败，已自动回退到 Mock：${message}`);
+          addLog(`${providerLabel} 剧情树生成失败，已自动回退到 Mock：${message}`);
           generatedProject = await mockBuildStoryTree(
             nextProject.scriptText,
             nextProject.characters
@@ -612,7 +626,7 @@ export function StudioPlatform() {
           <p className="eyebrow">Front-end Only AI Game Studio</p>
           <h1>纯前端 AI 游戏自动化生产平台</h1>
           <p className="hero-text">
-            上传 txt、Markdown 或 docx 剧本后，前端会直接调用默认接入的 LongCat 与
+            上传 txt、Markdown 或 docx 剧本后，前端会直接调用默认接入的豆包与
             Seedream，完成角色解析、角色图生成、剧情树构建、场景图生成，并导出一个独立可玩的
             HTML 游戏文件。
           </p>
@@ -708,7 +722,7 @@ export function StudioPlatform() {
             <div className="studio-panel-head">
               <div>
                 <p className="section-kicker">LLM Settings</p>
-                <h2>LongCat 文本模型接入</h2>
+                <h2>豆包文本模型接入</h2>
               </div>
             </div>
 
@@ -724,7 +738,8 @@ export function StudioPlatform() {
                   }
                   value={textSettings.provider}
                 >
-                  <option value="longcat">LongCat（默认）</option>
+                  <option value="doubao">豆包（默认）</option>
+                  <option value="longcat">LongCat（兼容旧配置）</option>
                   <option value="mock">Mock</option>
                 </select>
               </label>
@@ -741,7 +756,7 @@ export function StudioPlatform() {
 
             <div className="studio-fields">
               <label className="studio-field">
-                <span>LongCat Endpoint</span>
+                <span>豆包 Endpoint</span>
                 <input
                   onChange={(event) =>
                     updateTextSettings({ endpoint: event.target.value })
@@ -756,7 +771,7 @@ export function StudioPlatform() {
                 <input
                   autoComplete="off"
                   onChange={(event) => updateTextSettings({ apiKey: event.target.value })}
-                  placeholder="LongCat API Key"
+                  placeholder="豆包 API Key"
                   type="password"
                   value={textSettings.apiKey}
                 />
@@ -797,7 +812,7 @@ export function StudioPlatform() {
             </div>
 
             <div className="studio-note">
-              LongCat 目前接入文本理解步骤：角色解析、剧情树生成。请求失败时会自动回退到 Mock，
+              豆包目前接入文本理解步骤：角色解析、剧情树生成。请求失败时会自动回退到 Mock，
               保证工作流不会因为一次脏响应直接中断。
             </div>
             <div className="studio-note studio-note-warning">
@@ -976,7 +991,7 @@ export function StudioPlatform() {
                   </div>
                   <p>
                     {step.key === "characters" || step.key === "story"
-                      ? `${step.detail} · ${textSettings.provider === "longcat" ? "LongCat" : "Mock"}`
+                      ? `${step.detail} · ${getTextProviderLabel(textSettings.provider)}`
                       : step.key === "portraits" || step.key === "scenes"
                         ? `${step.detail} · ${imageSettings.provider === "seedream" ? "Seedream" : "Mock"}`
                       : step.detail}

@@ -93,7 +93,7 @@ export type PipelineState = {
   export: StageStatus;
 };
 
-export type TextGenerationProvider = "mock" | "longcat";
+export type TextGenerationProvider = "mock" | "longcat" | "doubao";
 
 export type TextModelSettings = {
   provider: TextGenerationProvider;

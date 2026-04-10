@@ -82,8 +82,20 @@ const initialPipeline: PipelineState = derivePipelineFromProject(initialProject)
 
 const startupLog = [
   "平台已就绪，当前为空白项目。",
-  "默认接入 LongCat 文本模型和 Seedream 图像接口。"
+  "默认接入豆包文本模型和 Seedream 图像接口。"
 ];
+
+function getTextProviderLabel(provider: TextModelSettings["provider"]) {
+  if (provider === "doubao") {
+    return "豆包";
+  }
+
+  if (provider === "longcat") {
+    return "LongCat";
+  }
+
+  return "Mock";
+}
 
 type StudioWorkspaceContextValue = {
   project: StudioProject;
@@ -345,22 +357,22 @@ export function StudioWorkspaceProvider({
 
     try {
       let characters: CharacterProfile[];
-      let characterProviderUsed =
-        textSettings.provider === "longcat" ? "LongCat" : "Mock";
+      let characterProviderUsed = getTextProviderLabel(textSettings.provider);
 
-      if (textSettings.provider === "longcat") {
+      if (textSettings.provider !== "mock") {
         try {
           characters = await parseCharactersWithLongcat(
             sourceProject.scriptText,
             textSettings
           );
         } catch (error) {
+          const providerLabel = getTextProviderLabel(textSettings.provider);
           const message = normalizeRuntimeError(
             error,
-            "LongCat",
-            "LongCat 角色解析失败。"
+            providerLabel,
+            `${providerLabel} 角色解析失败。`
           );
-          addLog(`LongCat 角色解析失败，已自动回退到 Mock：${message}`);
+          addLog(`${providerLabel} 角色解析失败，已自动回退到 Mock：${message}`);
           characters = await mockParseCharacters(sourceProject.scriptText);
           characterProviderUsed = "Mock 回退";
         }
@@ -369,10 +381,9 @@ export function StudioWorkspaceProvider({
       }
 
       let parsedProject: StudioProject;
-      let storyProviderUsed =
-        textSettings.provider === "longcat" ? "LongCat" : "Mock";
+      let storyProviderUsed = getTextProviderLabel(textSettings.provider);
 
-      if (textSettings.provider === "longcat") {
+      if (textSettings.provider !== "mock") {
         try {
           parsedProject = await buildStoryTreeWithLongcat(
             sourceProject.scriptText,
@@ -381,12 +392,13 @@ export function StudioWorkspaceProvider({
             sourceProject.title
           );
         } catch (error) {
+          const providerLabel = getTextProviderLabel(textSettings.provider);
           const message = normalizeRuntimeError(
             error,
-            "LongCat",
-            "LongCat 剧情树生成失败。"
+            providerLabel,
+            `${providerLabel} 剧情树生成失败。`
           );
-          addLog(`LongCat 剧情树生成失败，已自动回退到 Mock：${message}`);
+          addLog(`${providerLabel} 剧情树生成失败，已自动回退到 Mock：${message}`);
           parsedProject = await mockBuildStoryTree(
             sourceProject.scriptText,
             characters

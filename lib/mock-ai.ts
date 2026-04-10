@@ -466,8 +466,10 @@ async function callLongcatChat(
   systemPrompt: string,
   userPrompt: string
 ) {
+  const providerLabel = settings.provider === "doubao" ? "豆包" : "LongCat";
+
   if (!settings.apiKey.trim()) {
-    throw new Error("LongCat API Key 为空。纯前端模式下请在页面设置中输入。");
+    throw new Error(`${providerLabel} API Key 为空。纯前端模式下请在页面设置中输入。`);
   }
 
   const { response, payload } = await fetchJsonWithRetry<{
@@ -499,7 +501,7 @@ async function callLongcatChat(
       })
     },
     {
-      providerLabel: "LongCat",
+      providerLabel,
       timeoutMs: 25000,
       retries: 1,
       retryDelayMs: 1200
@@ -508,14 +510,14 @@ async function callLongcatChat(
 
   if (!response.ok) {
     throw new Error(
-      payload?.error?.message ?? `LongCat 请求失败（HTTP ${response.status}）。`
+      payload?.error?.message ?? `${providerLabel} 请求失败（HTTP ${response.status}）。`
     );
   }
 
   const content = payload?.choices?.[0]?.message?.content;
 
   if (!content) {
-    throw new Error("LongCat 没有返回可解析的文本内容。");
+    throw new Error(`${providerLabel} 没有返回可解析的文本内容。`);
   }
 
   return content;
@@ -1095,12 +1097,14 @@ export async function parseCharactersWithLongcat(
     };
   } catch {
     throw new Error(
-      `LongCat 角色解析返回不是合法 JSON。原始输出片段：${clipText(content)}`
+      `${settings.provider === "doubao" ? "豆包" : "LongCat"} 角色解析返回不是合法 JSON。原始输出片段：${clipText(content)}`
     );
   }
 
   if (!Array.isArray(payload.characters) || payload.characters.length === 0) {
-    throw new Error("LongCat 没有返回有效的角色列表。");
+    throw new Error(
+      `${settings.provider === "doubao" ? "豆包" : "LongCat"} 没有返回有效的角色列表。`
+    );
   }
 
   return payload.characters
@@ -1148,12 +1152,14 @@ export async function buildStoryTreeWithLongcat(
     };
   } catch {
     throw new Error(
-      `LongCat 剧情树返回不是合法 JSON。原始输出片段：${clipText(content, 280)}`
+      `${settings.provider === "doubao" ? "豆包" : "LongCat"} 剧情树返回不是合法 JSON。原始输出片段：${clipText(content, 280)}`
     );
   }
 
   if (!Array.isArray(payload.nodes) || payload.nodes.length === 0) {
-    throw new Error("LongCat 没有返回有效的剧情节点。");
+    throw new Error(
+      `${settings.provider === "doubao" ? "豆包" : "LongCat"} 没有返回有效的剧情节点。`
+    );
   }
 
   const nodes = normalizeStoryNodes(payload.nodes, characters);
@@ -1175,16 +1181,16 @@ export async function buildStoryTreeWithLongcat(
 export const apiTemplates: ApiTemplate[] = [
   {
     id: "parse-characters",
-    title: "LongCat 解析角色信息",
-    description: "使用 LongCat 的 OpenAI 兼容聊天接口，把剧本解析成结构化角色卡。",
-    endpoint: "POST https://api.longcat.chat/openai/v1/chat/completions",
+    title: "豆包解析角色信息",
+    description: "使用火山方舟兼容聊天接口，把剧本解析成结构化角色卡。",
+    endpoint: "POST https://ark-cn-beijing.bytedance.net/api/v3/chat/completions",
     method: "POST",
     headers: {
       Authorization: "Bearer YOUR_API_KEY",
       "Content-Type": "application/json"
     },
     request: {
-      model: "LongCat-Flash-Chat",
+      model: "ep-20250730180927-n7rlf",
       messages: [
         {
           role: "system",
@@ -1237,16 +1243,16 @@ export const apiTemplates: ApiTemplate[] = [
   },
   {
     id: "build-story-tree",
-    title: "LongCat 生成剧情树",
-    description: "用 LongCat 把剧本拆成剧情节点、分支、跳转逻辑、QTE 和多结局。",
-    endpoint: "POST https://api.longcat.chat/openai/v1/chat/completions",
+    title: "豆包生成剧情树",
+    description: "用豆包把剧本拆成剧情节点、分支、跳转逻辑、QTE 和多结局。",
+    endpoint: "POST https://ark-cn-beijing.bytedance.net/api/v3/chat/completions",
     method: "POST",
     headers: {
       Authorization: "Bearer YOUR_API_KEY",
       "Content-Type": "application/json"
     },
     request: {
-      model: "LongCat-Flash-Chat",
+      model: "ep-20250730180927-n7rlf",
       messages: [
         {
           role: "system",

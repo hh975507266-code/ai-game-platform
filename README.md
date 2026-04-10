@@ -5,9 +5,9 @@
 当前版本包含：
 
 - txt / Markdown / docx 剧本上传与编辑
-- mock / LongCat 角色解析
+- mock / 豆包角色解析
 - mock / Seedream 角色立绘生成
-- mock / LongCat 剧情树生成
+- mock / 豆包剧情树生成
 - mock / Seedream 场景图生成
 - 前端试玩器
 - 导出独立 HTML 游戏文件
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-如果你希望本地默认带上 LongCat / Seedream 配置，可以先复制环境变量模板：
+如果你希望本地默认带上豆包 / Seedream 配置，可以先复制环境变量模板：
 
 ```bash
 cp .env.example .env.local
@@ -73,9 +73,9 @@ cp .env.example .env.local
 
 平台默认会从这些前端环境变量读取配置：
 
-- `NEXT_PUBLIC_LONGCAT_API_KEY`
-- `NEXT_PUBLIC_LONGCAT_MODEL`
-- `NEXT_PUBLIC_LONGCAT_ENDPOINT`
+- `NEXT_PUBLIC_DOUBAO_API_KEY`
+- `NEXT_PUBLIC_DOUBAO_MODEL`
+- `NEXT_PUBLIC_DOUBAO_ENDPOINT`
 - `NEXT_PUBLIC_SEEDREAM_API_KEY`
 - `NEXT_PUBLIC_SEEDREAM_MODEL`
 - `NEXT_PUBLIC_SEEDREAM_ENDPOINT`
@@ -120,13 +120,13 @@ git commit -m "feat: prepare vercel deployment"
 
 把 `.env.example` 里的变量加进去，至少需要：
 
-- `NEXT_PUBLIC_LONGCAT_API_KEY`
+- `NEXT_PUBLIC_DOUBAO_API_KEY`
 - `NEXT_PUBLIC_SEEDREAM_API_KEY`
 
 推荐同时设置：
 
-- `NEXT_PUBLIC_LONGCAT_MODEL`
-- `NEXT_PUBLIC_LONGCAT_ENDPOINT`
+- `NEXT_PUBLIC_DOUBAO_MODEL`
+- `NEXT_PUBLIC_DOUBAO_ENDPOINT`
 - `NEXT_PUBLIC_SEEDREAM_MODEL`
 - `NEXT_PUBLIC_SEEDREAM_ENDPOINT`
 - `NEXT_PUBLIC_SEEDREAM_PORTRAIT_SIZE`
@@ -153,22 +153,25 @@ git commit -m "feat: prepare vercel deployment"
 4. 生成角色图 / 场景图
 5. 导出 HTML
 
-## LongCat 接入说明
+## 豆包接入说明
 
-平台首页已经内置 LongCat 设置面板：
+平台首页已经内置豆包设置面板：
 
-- 文本生成来源可切换为 `LongCat`
+- 文本生成来源可切换为 `豆包`
 - 如果设置了环境变量，会自动带出默认值
 - 用户也可以在页面里手动改
 
 当前接入范围：
 
-- 角色解析：支持 LongCat
-- 剧情树生成：支持 LongCat
+- 角色解析：支持豆包
+- 剧情树生成：支持豆包
 - 角色图：支持 Mock / Seedream
 - 场景图：支持 Mock / Seedream
 
-这是因为 LongCat 官方文档当前主打的是 OpenAI/Anthropic 兼容聊天接口，而不是图片生成接口。
+当前默认文本模型：
+
+- model: `ep-20250730180927-n7rlf`
+- endpoint: `https://ark-cn-beijing.bytedance.net/api/v3/chat/completions`
 
 ## Seedream 接入说明
 
